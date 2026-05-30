@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Христина Сех — Резюме</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --accent: #1a1a2e;
+    --accent2: #c9a96e;
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e8e4db;
+    --tag-bg: #f0ece3;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: #fff;
+    padding: 80px 0 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.1);
+  }
+
+  .header-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 7vw, 68px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  header h1 span {
+    color: var(--accent2);
+  }
+
+  .header-role {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: 0.5px;
+    margin-bottom: 36px;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .contacts a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    transition: color 0.2s;
+  }
+  .contacts a:hover { color: var(--accent2); }
+
+  .contacts a svg {
+    opacity: 0.6;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+  }
+
+  /* SECTION */
+  section {
+    padding: 56px 0 0;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 32px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 3px;
+    height: 20px;
+    background: var(--accent2);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+  }
+
+  /* ABOUT */
+  .about-text {
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 600px;
+  }
+
+  /* JOB */
+  .job {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 0 36px;
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .job:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .job-meta {
+    padding-top: 3px;
+  }
+
+  .job-company {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--accent2);
+  }
+
+  .job-period {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+
+  .job-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .job-list li {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    padding: 3px 0 3px 16px;
+    position: relative;
+  }
+
+  .job-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+    font-size: 12px;
+  }
+
+  /* EDUCATION */
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+
+  .edu-year {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent2);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  .edu-uni {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .edu-spec {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  .skill-name {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .skill-level {
+    font-size: 12px;
+    color: var(--accent2);
+    font-weight: 500;
+    background: var(--tag-bg);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--accent);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .header-inner, main { padding-left: 24px; padding-right: 24px; }
+    header { padding: 60px 0 44px; }
+    .job { grid-template-columns: 1fr; gap: 8px; }
+    .edu-grid, .skills-grid { grid-template-columns: 1fr; }
+    .contacts { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="header-tag">Резюме</span>
+    <h1>Христина<br><span>Сех</span></h1>
+    <p class="header-role">Менеджер операційної підтримки · Аналітика даних · 1С / ERP</p>
+    <div class="contacts">
+      <a href="tel:+380632842932">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.01 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +38 (063) 284-29-32
+      </a>
+      <a href="mailto:kristinaa551j@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        kristinaa551j@gmail.com
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <div class="section-label"><h2>Про мене</h2></div>
+    <p class="about-text">
+      Досвідчений спеціаліст з операційної підтримки та управління даними в ERP-системах. 
+      Маю практичний досвід роботи з 1С 8.3, CRM, великими масивами даних та автоматизацією процесів. 
+      Поєдную технічну грамотність з аналітичним мисленням і відповідальним підходом до роботи.
+    </p>
+  </section>
+
+  <section>
+    <div class="section-label"><h2>Досвід роботи</h2></div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="job-company">Подорожник, Мережа аптек</div>
+        <div class="job-period">04.2026 — дотепер</div>
+      </div>
+      <div class="job-content">
+        <div class="job-title">Менеджер операційної підтримки L2</div>
+        <ul class="job-list">
+          <li>Обробка та аналіз заявок користувачів щодо роботи інформаційних систем</li>
+          <li>Дослідження та усунення причин помилок і розбіжностей у даних</li>
+          <li>Перевірка коректності даних в ERP-системі та суміжних ІС</li>
+          <li>Виявлення, аналіз та виправлення невідповідностей у бізнес-процесах</li>
+          <li>Виконання регламентних операцій та контроль їх коректного виконання</li>
+          <li>Взаємодія з користувачами та суміжними підрозділами для вирішення інцидентів</li>
+          <li>Аналіз бізнес-вимог і документування типових сценаріїв вирішення проблем</li>
+          <li>Ескалація складних технічних інцидентів до профільних команд підтримки</li>
+          <li>Підготовка звітності та ведення документації щодо оброблених звернень</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div class="job-meta">
+        <div class="job-company">Подорожник, Мережа аптек</div>
+        <div class="job-period">06.2024 — 04.2026</div>
+      </div>
+      <div class="job-content">
+        <div class="job-title">Менеджер нормативно-довідкової інформації</div>
+        <ul class="job-list">
+          <li>Наповнення та підтримка довідників у ERP-системі (номенклатура, товари, характеристики, контрагенти, договори)</li>
+          <li>Створення та актуалізація даних про товари, прив'язка до постачальників та дистриб'юторів</li>
+          <li>Робота з великими масивами даних: структуризація, аналіз, контроль якості, усунення дублікатів</li>
+          <li>Використання внутрішніх обробок ERP для масового імпорту та оновлення даних</li>
+          <li>Опрацювання заявок від аптек у CRM: перевірка коректності, виправлення помилок</li>
+          <li>Поглиблена робота з Excel: зведені таблиці, VLOOKUP/XLOOKUP, базові макроси</li>
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <section>
+    <div class="section-label"><h2>Освіта</h2></div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-year">до 2027</div>
+        <div class="edu-uni">Національний університет «Львівська політехніка»</div>
+        <div class="edu-spec">Кібербезпека</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-year">до 2025</div>
+        <div class="edu-uni">ЛФКХПП «НУХТ»</div>
+        <div class="edu-spec">Комп'ютерні науки</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label"><h2>Навички</h2></div>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-name">Управління даними в ERP-системах</span>
+        <span class="skill-level">Дуже добре</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Робота з CRM-системами</span>
+        <span class="skill-level">Дуже добре</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Microsoft Office 365</span>
+        <span class="skill-level">Дуже добре</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Робота з великими обсягами даних</span>
+        <span class="skill-level">Дуже добре</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Аналітичне мислення</span>
+        <span class="skill-level">Добре</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">Самостійність та відповідальність</span>
+        <span class="skill-level">Дуже добре</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Христина Сех · kristinaa551j@gmail.com
+</footer>
+
+</body>
+</html>
